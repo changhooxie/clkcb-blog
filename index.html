@@ -52,7 +52,7 @@
 
 <script src="js/main.js"></script>
 <script>
-// 文章和视频数据
+// 文章数据
 var postsData = [
   {
     slug: 'getting-started-with-go',
@@ -84,6 +84,8 @@ var postsData = [
   }
 ];
 
+// 视频数据 - 支持 B站 / 腾讯视频 / 视频号链接
+// platform: bilibili | tencent | wechat
 var videosData = [
   {
     slug: 'docker-compose-deep-dive',
@@ -91,8 +93,8 @@ var videosData = [
     date: '2026-06-19',
     tags: 'Docker, DevOps, 视频教程',
     summary: '详细介绍Docker Compose的核心概念和实际项目中的应用，从基础语法到高级网络配置。',
-    videoId: 'dQw4w9WgXcQ',
-    platform: 'youtube'
+    platform: 'bilibili',
+    vid: 'BV1GJ411x7'
   },
   {
     slug: 'git-advanced-workflow',
@@ -100,8 +102,8 @@ var videosData = [
     date: '2026-06-16',
     tags: 'Git, 版本控制, 团队协作',
     summary: '掌握Git Flow、GitHub Flow等主流工作流，学习如何高效管理多人协作项目。',
-    videoId: 'dQw4w9WgXcQ',
-    platform: 'youtube'
+    platform: 'tencent',
+    vid: 'p0040kzqk99'
   },
   {
     slug: 'python-async-programming',
@@ -109,10 +111,26 @@ var videosData = [
     date: '2026-06-13',
     tags: 'Python, 异步, 编程',
     summary: '全面讲解Python asyncio库的使用，从协程基础到实际项目中的异步Web开发。',
-    videoId: 'dQw4w9WgXcQ',
-    platform: 'youtube'
+    platform: 'bilibili',
+    vid: 'BV1rR4y1E72'
   }
 ];
+
+// 获取视频预览图
+function getVideoPreview(video) {
+  if (video.platform === 'bilibili') {
+    return 'https://i0.hdslb.com/bfs/archive/0f5c5d8d1c075e0e5e1b0b9f9d8e7c6b5a4d3c2.jpg';
+  } else if (video.platform === 'tencent') {
+    return 'https://puui.qpic.cn/vupload/0/1589084332910_0.png';
+  }
+  return '';
+}
+
+// 获取视频平台名称
+function getPlatformLabel(platform) {
+  var map = { bilibili: 'B站', tencent: '腾讯视频', wechat: '视频号' };
+  return map[platform] || '视频';
+}
 
 // 渲染文章卡片
 var postList = document.getElementById('post-list');
@@ -134,12 +152,16 @@ var videoList = document.getElementById('video-list');
 if (videoList) {
   var html = '';
   videosData.forEach(function(v) {
+    var preview = getVideoPreview(v);
+    var platformLabel = getPlatformLabel(v.platform);
     html += '<article class="card">';
     html += '<a href="videos/' + v.slug + '.html"><div class="card-video-preview">';
-    html += '<img src="https://img.youtube.com/vi/' + v.videoId + '/hqdefault.jpg" alt="' + v.title + '" loading="lazy">';
+    if (preview) {
+      html += '<img src="' + preview + '" alt="' + v.title + '" loading="lazy">';
+    }
     html += '<div class="play-icon">&#9654;</div>';
     html += '</div></a>';
-    html += '<span class="card-tag video">&#9654; 视频</span>';
+    html += '<span class="card-tag video">&#9654; ' + platformLabel + '</span>';
     html += '<h3 class="card-title"><a href="videos/' + v.slug + '.html">' + v.title + '</a></h3>';
     html += '<div class="card-meta">' + v.date + ' &middot; ' + v.tags + '</div>';
     html += '<p class="card-summary">' + v.summary + '</p>';
