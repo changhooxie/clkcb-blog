@@ -1,0 +1,152 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLK技术博客 - clkcb.com</title>
+<meta name="description" content="CLK技术博客 - 分享编程、开源、系统架构等前沿技术文章与视频教程">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-dot">&#9654;</span> CLK技术博客
+    </a>
+    <button class="menu-toggle" aria-label="切换菜单">&#9776;</button>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="search.html">搜索</a></li>
+        <li><a href="about.html">关于</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div style="margin-bottom:40px">
+    <h1 class="page-title">CLK技术博客</h1>
+    <p class="page-subtitle">分享编程、开源、系统架构等前沿技术</p>
+  </div>
+
+  <!-- 最新文章 -->
+  <h2 class="section-title">&#9997; 最新文章</h2>
+  <div class="card-grid" id="post-list">
+    <!-- 由 JS 动态渲染 -->
+  </div>
+
+  <!-- 最新视频 -->
+  <h2 class="section-title">&#9654; 最新视频</h2>
+  <div class="card-grid" id="video-list">
+    <!-- 由 JS 动态渲染 -->
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 <a href="https://clkcb.com">clkcb.com</a> - 技术博客</p>
+</footer>
+
+<button class="back-top" aria-label="回到顶部">&#8593;</button>
+
+<script src="js/main.js"></script>
+<script>
+// 文章和视频数据
+var postsData = [
+  {
+    slug: 'getting-started-with-go',
+    title: 'Go语言入门指南：从零开始构建Web服务',
+    date: '2026-06-20',
+    tags: 'Go, Web开发, 后端',
+    summary: 'Go语言以其简洁的语法和卓越的并发性能著称。本文将从环境配置开始，带你一步步构建一个完整的HTTP Web服务。'
+  },
+  {
+    slug: 'rust-vs-go-comparison',
+    title: 'Rust vs Go：2026年后端开发语言对比',
+    date: '2026-06-18',
+    tags: 'Rust, Go, 后端, 对比',
+    summary: '深入分析Rust和Go在性能、开发效率、生态、学习曲线等方面的差异，帮助你在项目选型时做出更明智的决策。'
+  },
+  {
+    slug: 'kubernetes-practical-guide',
+    title: 'Kubernetes实战：从Docker Compose迁移到K8s',
+    date: '2026-06-15',
+    tags: 'Kubernetes, Docker, DevOps',
+    summary: '通过一个实际的Web应用案例，详细介绍如何将Docker Compose编排的服务平滑迁移到Kubernetes集群。'
+  },
+  {
+    slug: 'linux-performance-tuning',
+    title: 'Linux服务器性能调优完全指南',
+    date: '2026-06-12',
+    tags: 'Linux, 运维, 性能',
+    summary: '涵盖CPU、内存、磁盘IO、网络等各个维度的性能调优技巧，以及常用的性能分析工具使用详解。'
+  }
+];
+
+var videosData = [
+  {
+    slug: 'docker-compose-deep-dive',
+    title: 'Docker Compose 深度解析：多容器编排实战',
+    date: '2026-06-19',
+    tags: 'Docker, DevOps, 视频教程',
+    summary: '详细介绍Docker Compose的核心概念和实际项目中的应用，从基础语法到高级网络配置。',
+    videoId: 'dQw4w9WgXcQ',
+    platform: 'youtube'
+  },
+  {
+    slug: 'git-advanced-workflow',
+    title: 'Git高级工作流：团队协作最佳实践',
+    date: '2026-06-16',
+    tags: 'Git, 版本控制, 团队协作',
+    summary: '掌握Git Flow、GitHub Flow等主流工作流，学习如何高效管理多人协作项目。',
+    videoId: 'dQw4w9WgXcQ',
+    platform: 'youtube'
+  },
+  {
+    slug: 'python-async-programming',
+    title: 'Python异步编程从入门到精通',
+    date: '2026-06-13',
+    tags: 'Python, 异步, 编程',
+    summary: '全面讲解Python asyncio库的使用，从协程基础到实际项目中的异步Web开发。',
+    videoId: 'dQw4w9WgXcQ',
+    platform: 'youtube'
+  }
+];
+
+// 渲染文章卡片
+var postList = document.getElementById('post-list');
+if (postList) {
+  var html = '';
+  postsData.forEach(function(p) {
+    html += '<article class="card">';
+    html += '<span class="card-tag article">&#128221; 文章</span>';
+    html += '<h3 class="card-title"><a href="posts/' + p.slug + '.html">' + p.title + '</a></h3>';
+    html += '<div class="card-meta">' + p.date + ' &middot; ' + p.tags + '</div>';
+    html += '<p class="card-summary">' + p.summary + '</p>';
+    html += '</article>';
+  });
+  postList.innerHTML = html;
+}
+
+// 渲染视频卡片
+var videoList = document.getElementById('video-list');
+if (videoList) {
+  var html = '';
+  videosData.forEach(function(v) {
+    html += '<article class="card">';
+    html += '<a href="videos/' + v.slug + '.html"><div class="card-video-preview">';
+    html += '<img src="https://img.youtube.com/vi/' + v.videoId + '/hqdefault.jpg" alt="' + v.title + '" loading="lazy">';
+    html += '<div class="play-icon">&#9654;</div>';
+    html += '</div></a>';
+    html += '<span class="card-tag video">&#9654; 视频</span>';
+    html += '<h3 class="card-title"><a href="videos/' + v.slug + '.html">' + v.title + '</a></h3>';
+    html += '<div class="card-meta">' + v.date + ' &middot; ' + v.tags + '</div>';
+    html += '<p class="card-summary">' + v.summary + '</p>';
+    html += '</article>';
+  });
+  videoList.innerHTML = html;
+}
+</script>
+</body>
+</html>

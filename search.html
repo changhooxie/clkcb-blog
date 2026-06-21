@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>搜索 - CLK技术博客</title>
+<meta name="description" content="搜索CLK技术博客的文章和视频内容">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-dot">&#9654;</span> CLK技术博客
+    </a>
+    <button class="menu-toggle" aria-label="切换菜单">&#9776;</button>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="search.html">搜索</a></li>
+        <li><a href="about.html">关于</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">&#128269; 搜索</h1>
+  <p class="page-subtitle">搜索文章和视频教程</p>
+
+  <div class="search-box">
+    <span class="search-icon">&#128269;</span>
+    <input type="search" id="search-input" placeholder="输入关键词搜索..." autofocus>
+  </div>
+
+  <div class="search-stats" id="search-stats"></div>
+  <div class="search-results" id="search-results">
+    <div class="search-empty">
+      <div class="empty-icon">&#128269;</div>
+      <p>输入关键词搜索文章和视频</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 <a href="https://clkcb.com">clkcb.com</a> - 技术博客</p>
+</footer>
+
+<button class="back-top" aria-label="回到顶部">&#8593;</button>
+
+<!-- 搜索索引数据 -->
+<script id="search-index" type="application/json">[
+  {"slug":"getting-started-with-go","title":"Go语言入门指南：从零开始构建Web服务","date":"2026-06-20","tags":"Go, Web开发, 后端","type":"article","summary":"Go语言以其简洁的语法和卓越的并发性能著称。本文将从环境配置开始，带你一步步构建一个完整的HTTP Web服务。","content":"Go语言入门指南从零开始构建Web服务 Go语言以其简洁的语法和卓越的并发性能著称 本文将带你了解Go语言的基础语法 环境配置 以及如何构建一个完整的HTTP Web服务"},
+  {"slug":"rust-vs-go-comparison","title":"Rust vs Go：2026年后端开发语言对比","date":"2026-06-18","tags":"Rust, Go, 后端, 对比","type":"article","summary":"深入分析Rust和Go在性能、开发效率、生态、学习曲线等方面的差异，帮助你在项目选型时做出更明智的决策。","content":"Rust vs Go 后端开发语言对比 深入分析Rust和Go在性能 开发效率 生态系统 学习曲线等方面的差异 帮助项目选型"},
+  {"slug":"kubernetes-practical-guide","title":"Kubernetes实战：从Docker Compose迁移到K8s","date":"2026-06-15","tags":"Kubernetes, Docker, DevOps","type":"article","summary":"通过一个实际的Web应用案例，详细介绍如何将Docker Compose编排的服务平滑迁移到Kubernetes集群。","content":"Kubernetes实战 从Docker Compose迁移到K8s 详细介绍如何将Docker Compose编排的服务平滑迁移到Kubernetes集群"},
+  {"slug":"linux-performance-tuning","title":"Linux服务器性能调优完全指南","date":"2026-06-12","tags":"Linux, 运维, 性能","type":"article","summary":"涵盖CPU、内存、磁盘IO、网络等各个维度的性能调优技巧，以及常用的性能分析工具使用详解。","content":"Linux服务器性能调优完全指南 涵盖CPU 内存 磁盘IO 网络等各个维度的性能调优技巧和常用性能分析工具"},
+  {"slug":"docker-compose-deep-dive","title":"Docker Compose 深度解析：多容器编排实战","date":"2026-06-19","tags":"Docker, DevOps, 视频教程","type":"video","summary":"详细介绍Docker Compose的核心概念和实际项目中的应用，从基础语法到高级网络配置。","content":"Docker Compose 深度解析 多容器编排实战 详细介绍Docker Compose的核心概念和实际项目中的应用"},
+  {"slug":"git-advanced-workflow","title":"Git高级工作流：团队协作最佳实践","date":"2026-06-16","tags":"Git, 版本控制, 团队协作","type":"video","summary":"掌握Git Flow、GitHub Flow等主流工作流，学习如何高效管理多人协作项目。","content":"Git高级工作流 团队协作最佳实践 掌握Git Flow GitHub Flow等主流工作流 高效管理多人协作项目"},
+  {"slug":"python-async-programming","title":"Python异步编程从入门到精通","date":"2026-06-13","tags":"Python, 异步, 编程","type":"video","summary":"全面讲解Python asyncio库的使用，从协程基础到实际项目中的异步Web开发。","content":"Python异步编程从入门到精通 全面讲解Python asyncio库的使用 从协程基础到异步Web开发"}
+]</script>
+
+<script src="js/main.js"></script>
+<script src="js/search.js"></script>
+</body>
+</html>

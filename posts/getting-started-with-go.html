@@ -1,0 +1,125 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Go语言入门指南 - CLK技术博客</title>
+<meta name="description" content="Go语言入门指南：从零开始构建Web服务 - clkcb.com">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo">
+      <span class="logo-dot">&#9654;</span> CLK技术博客
+    </a>
+    <button class="menu-toggle" aria-label="切换菜单">&#9776;</button>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="../index.html">首页</a></li>
+        <li><a href="../search.html">搜索</a></li>
+        <li><a href="../about.html">关于</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="article-content">
+    <div class="article-header">
+      <span class="card-tag article">&#128221; 文章</span>
+      <h1>Go语言入门指南：从零开始构建Web服务</h1>
+      <div class="article-meta">
+        <span>&#128197; 2026-06-20</span>
+        <span>&#128218; Go, Web开发, 后端</span>
+        <span>&#9201; 约10分钟</span>
+      </div>
+    </div>
+
+    <div class="article-body">
+      <p>Go语言（又称Golang）是由Google开发的一种静态强类型、编译型语言。它以其简洁的语法、高效的并发模型和快速的编译速度而备受开发者青睐。</p>
+
+      <h2>为什么选择Go？</h2>
+      <p>Go语言的设计哲学是"少即是多"。它去除了很多传统语言中的复杂特性，同时提供了强大的标准库和内置的并发支持。以下是Go的主要优势：</p>
+      <ul>
+        <li><strong>简洁易学</strong> - 只有25个关键字，语法清晰</li>
+        <li><strong>快速编译</strong> - 编译速度极快，开发体验流畅</li>
+        <li><strong>原生并发</strong> - goroutine和channel让并发编程变得简单</li>
+        <li><strong>强大的标准库</strong> - 内置HTTP server、JSON处理等</li>
+        <li><strong>交叉编译</strong> - 轻松编译到不同平台</li>
+      </ul>
+
+      <h2>环境配置</h2>
+      <p>首先，从 <a href="https://go.dev/dl/" target="_blank" rel="noopener">go.dev/dl</a> 下载安装Go。安装完成后，验证版本：</p>
+      <pre><code>$ go version
+go version go1.24.0 linux/amd64</code></pre>
+
+      <h2>第一个项目</h2>
+      <p>创建一个新的Go项目：</p>
+      <pre><code>$ mkdir hello-web
+$ cd hello-web
+$ go mod init hello-web</code></pre>
+
+      <p>创建一个 <code>main.go</code> 文件：</p>
+      <pre><code>package main
+
+import (
+    "fmt"
+    "net/http"
+)
+
+func main() {
+    http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+        fmt.Fprintf(w, "&lt;h1&gt;Hello, CLK!&lt;/h1&gt;")
+    })
+
+    fmt.Println("Server starting on :8080")
+    http.ListenAndServe(":8080", nil)
+}</code></pre>
+
+      <p>运行服务：</p>
+      <pre><code>$ go run main.go</code></pre>
+
+      <p>打开浏览器访问 <code>http://localhost:8080</code>，就能看到你的第一个Go Web服务了！</p>
+
+      <h2>goroutine 并发示例</h2>
+      <p>Go的并发模型是其最大的亮点之一。goroutine是一种轻量级线程，创建成本极低：</p>
+      <pre><code>package main
+
+import (
+    "fmt"
+    "time"
+)
+
+func say(s string) {
+    for i := 0; i &lt; 5; i++ {
+        time.Sleep(100 * time.Millisecond)
+        fmt.Println(s)
+    }
+}
+
+func main() {
+    go say("world")
+    say("hello")
+}</code></pre>
+
+      <blockquote>
+        <p><strong>提示：</strong>使用 <code>go</code> 关键字就可以启动一个goroutine。配合channel，可以实现强大而安全的并发通信。</p>
+      </blockquote>
+
+      <h2>总结</h2>
+      <p>Go语言是一门非常适合现代后端开发的语言。它的简洁性降低了学习门槛，而强大的并发模型和高性能让它成为构建微服务、API网关、CLI工具等场景的理想选择。</p>
+      <p>后续文章会深入介绍Go的更多特性，包括接口、错误处理、测试等，敬请关注！</p>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 <a href="https://clkcb.com">clkcb.com</a> - 技术博客</p>
+</footer>
+
+<button class="back-top" aria-label="回到顶部">&#8593;</button>
+<script src="../js/main.js"></script>
+</body>
+</html>
