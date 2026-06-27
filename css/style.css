@@ -395,3 +395,56 @@ main {
   .article-body h2 { font-size: 1.15rem; }
   .search-box input { padding: 12px 16px 12px 42px; font-size: 1rem; }
 }
+
+/* --- Callout / 提示框 --- */
+.callout {
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  margin: 24px 0;
+  border-left: 4px solid;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.callout-info { background: #eff6ff; border-color: var(--primary); color: #1e40af; }
+.callout-warning { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+.callout-tip { background: #f0fdf4; border-color: #22c55e; color: #166534; }
+.callout-success { background: #f0fdf4; border-color: #16a34a; color: #14532d; }
+
+/* --- 资源表格 --- */
+.resource-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 0.92rem;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.resource-table thead { background: var(--primary); color: white; }
+.resource-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+}
+.resource-table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.resource-table tbody tr:hover { background: var(--bg-secondary); }
+.resource-table tbody tr:last-child td { border-bottom: none; }
+.resource-table a { word-break: break-all; }
+
+/* --- 视频播放器容器强化 --- */
+.video-player-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-code);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 20px 0;
+}
+.video-player-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}

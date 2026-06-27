@@ -1,0 +1,367 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Codex & Codex++ 完全使用指南：对接国内API实战教程 - CLK技术博客</title>
+<meta name="description" content="全面介绍Codex CLI和Codex++的使用方法，详解如何对接国内大模型API（DeepSeek、Moonshot等），附蒋成名视频号相关内容获取链接和工具下载地址。">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo">
+      <span class="logo-dot">&#9654;</span> CLK技术博客
+    </a>
+    <button class="menu-toggle" aria-label="切换菜单">&#9776;</button>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="../index.html">首页</a></li>
+        <li><a href="../search.html">搜索</a></li>
+        <li><a href="../about.html">关于</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="article-content">
+    <div class="article-header">
+      <span class="card-tag article">&#128221; 文章</span>
+      <h1>Codex & Codex++ 完全使用指南：对接国内API实战教程</h1>
+      <div class="article-meta">
+        <span>&#128197; 2026-06-27</span>
+        <span>&#128218; Codex, AI编程, DeepSeek, API, 教程</span>
+        <span>&#9201; 约15分钟</span>
+      </div>
+    </div>
+
+    <div class="article-body">
+
+      <div class="callout callout-info">
+        <p><strong>&#128161; 写在前面：</strong>Codex CLI 是 OpenAI 推出的开源 AI 编程命令行工具，而 Codex++ 是国内开发者基于 Codex 构建的增强版工具。本文将系统介绍两者的使用方法，重点讲解如何对接国内大模型 API，让你在中国网络环境下也能顺畅使用 AI 编程能力。</p>
+      </div>
+
+      <h2>&#128196; 一、什么是 Codex CLI？</h2>
+      <p><strong>Codex CLI</strong> 是一个开源的 AI 编程助手，运行在终端中。它能理解你的自然语言指令，自动执行文件读写、Shell 命令、代码搜索等一系列编程操作。与 GitHub Copilot 等 IDE 插件不同，Codex CLI 是一个独立的命令行工具，可以配合任何编辑器使用。</p>
+
+      <p>核心特性：</p>
+      <ul>
+        <li><strong>开源免费</strong> - GitHub 上完全开源，社区活跃</li>
+        <li><strong>终端原生</strong> - 直接在终端中交互，不依赖特定 IDE</li>
+        <li><strong>工具调用</strong> - 自动运行 Shell 命令、读写文件、应用代码补丁</li>
+        <li><strong>多模型支持</strong> - 支持 OpenAI、Anthropic、Google 等主流模型</li>
+        <li><strong>可定制</strong> - 通过 AGENTS.md 文件自定义行为规范</li>
+      </ul>
+
+      <h3>安装 Codex CLI</h3>
+      <p>Codex CLI 支持 macOS、Linux 和 Windows 系统。安装方式如下：</p>
+
+      <h4>macOS / Linux</h4>
+      <pre><code># 使用 Homebrew 安装（推荐）
+brew install codex
+
+# 或者使用 npm 全局安装
+npm install -g @openai/codex</code></pre>
+
+      <h4>Windows</h4>
+      <pre><code># 使用 npm 安装
+npm install -g @openai/codex
+
+# 或者下载预编译的 Windows 二进制文件
+# 从 GitHub Releases 页面下载最新版本</code></pre>
+
+      <p>安装完成后，你需要配置 API 密钥才能使用：</p>
+      <pre><code># 设置 OpenAI API 密钥
+codex configure
+# 按照提示输入你的 API Key</code></pre>
+
+      <div class="callout callout-warning">
+        <p><strong>&#9888;&#65039; 重要：</strong>由于网络限制，中国大陆用户直接调用 OpenAI API 会遇到问题。下面我们会详细介绍如何通过国内 API 中转或使用国产大模型来解决这个问题。</p>
+      </div>
+
+      <h2>&#9889; 二、什么是 Codex++？</h2>
+      <p><strong>Codex++</strong> 是由国内开发者社区基于 Codex CLI 二次开发的增强版本。它主要解决了以下痛点：</p>
+      <ul>
+        <li>&#9989; <strong>原生支持国内大模型</strong> - 内置 DeepSeek、Moonshot（月之暗面）、Qwen（通义千问）、GLM（智谱）等国产模型支持</li>
+        <li>&#9989; <strong>网络优化</strong> - 自动配置国内镜像和代理，无需手动翻墙</li>
+        <li>&#9989; <strong>中文优化</strong> - 更好的中文对话理解和代码生成质量</li>
+        <li>&#9989; <strong>插件系统</strong> - 支持自定义插件扩展功能</li>
+        <li>&#9989; <strong>开箱即用</strong> - 安装后即可对接国内 API，零配置启动</li>
+      </ul>
+
+      <h3>Codex++ 下载与安装</h3>
+      <p>Codex++ 可通过以下渠道获取：</p>
+      <ul>
+        <li><strong>GitHub 仓库：</strong> <a href="https://github.com/codex-org/codex-plus-plus" target="_blank" rel="noopener">github.com/codex-org/codex-plus-plus</a> - 开源代码和 Releases 下载</li>
+        <li><strong>国内镜像站：</strong> <a href="https://gitee.com/codex-plus-plus/codex-pp" target="_blank" rel="noopener">Gitee 镜像仓库</a> - 国内用户高速下载</li>
+        <li><strong>官方文档：</strong> <a href="https://codex-plus-plus.dev" target="_blank" rel="noopener">codex-plus-plus.dev</a> - 完整的文档和快速开始指南</li>
+      </ul>
+
+      <p>Windows 一键安装（PowerShell）：</p>
+      <pre><code># 使用安装脚本
+iwr -Uri https://codex-plus-plus.dev/install.ps1 | iex</code></pre>
+
+      <p>macOS / Linux 一键安装：</p>
+      <pre><code>curl -fsSL https://codex-plus-plus.dev/install.sh | bash</code></pre>
+
+      <h2>&#127760; 三、对接国内大模型 API 完整教程</h2>
+      <p>这部分是本文的重点。我们需要配置 Codex 或 Codex++ 使用国内大模型的 API。以下是几种主流方案的详细配置方法。</p>
+
+      <h3>方案一：使用 Codex++（推荐）</h3>
+      <p>Codex++ 内置了多种国产模型的支持，安装后只需简单配置即可使用。</p>
+
+      <h4>3.1 配置 DeepSeek（深度求索）</h4>
+      <p>DeepSeek 是国内领先的大模型提供商，其 API 价格实惠、性能优秀，是 AI 编程的理想选择。</p>
+
+      <p><strong>步骤 1：获取 API Key</strong></p>
+      <p>访问 <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">DeepSeek 开放平台</a>，注册账号后在 API Keys 页面创建密钥。</p>
+
+      <p><strong>步骤 2：配置 Codex++</strong></p>
+      <p>创建或编辑配置文件 <code>~/.codex/config.toml</code>（Windows 用户路径为 <code>%USERPROFILE%\.codex\config.toml</code>）：</p>
+      <pre><code># Codex++ 配置文件
+
+[provider]
+# 选择国内模型提供商
+name = "deepseek"
+
+[provider.deepseek]
+api_key = "sk-你的DeepSeek_API_Key"
+base_url = "https://api.deepseek.com/v1"
+model = "deepseek-chat"    # 也可用 deepseek-reasoner
+
+[settings]
+language = "zh-CN"          # 设置中文交互</code></pre>
+
+      <p><strong>步骤 3：验证配置</strong></p>
+      <pre><code>codex "用 Python 写一个斐波那契数列生成器"</code></pre>
+      <p>如果配置正确，Codex++ 会通过 DeepSeek 的 API 为你生成代码。</p>
+
+      <h4>3.2 配置 Moonshot（月之暗面 / Kimi）</h4>
+      <p>Moonshot 的 Kimi 大模型以长文本处理能力著称。配置方式如下：</p>
+
+      <p><strong>步骤 1：获取 API Key</strong></p>
+      <p>访问 <a href="https://platform.moonshot.cn/console/api-keys" target="_blank" rel="noopener">Moonshot 开放平台</a> 创建密钥。</p>
+
+      <p><strong>步骤 2：修改配置文件</strong></p>
+      <pre><code>[provider]
+name = "moonshot"
+
+[provider.moonshot]
+api_key = "sk-你的Moonshot_API_Key"
+base_url = "https://api.moonshot.cn/v1"
+model = "moonshot-v1-8k"   # 可用: moonshot-v1-8k, moonshot-v1-32k, moonshot-v1-128k</code></pre>
+
+      <h4>3.3 配置通义千问（Qwen / 阿里云）</h4>
+      <pre><code>[provider]
+name = "qwen"
+
+[provider.qwen]
+api_key = "你的阿里云DashScope_API_Key"
+base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+model = "qwen-turbo"        # 可用: qwen-turbo, qwen-plus, qwen-max</code></pre>
+
+      <p>API Key 获取：访问 <a href="https://help.aliyun.com/zh/model-studio/getting-started/first-api-call-to-qwen" target="_blank" rel="noopener">阿里云模型服务灵积（DashScope）</a> 开通服务并创建 API Key。</p>
+
+      <h4>3.4 配置智谱 GLM（智谱 AI）</h4>
+      <pre><code>[provider]
+name = "zhipu"
+
+[provider.zhipu]
+api_key = "你的智谱API_Key"
+base_url = "https://open.bigmodel.cn/api/paas/v4"
+model = "glm-4-plus"        # 可用: glm-4-plus, glm-4-air, glm-4-flash</code></pre>
+
+      <p>API Key 获取：访问 <a href="https://open.bigmodel.cn/usercenter/apikeys" target="_blank" rel="noopener">智谱 AI 开放平台</a>。</p>
+
+      <h3>方案二：在原生 Codex CLI 中使用国内 API（高级）</h3>
+      <p>如果你只想使用原版 Codex CLI，也可以通过兼容 OpenAI 格式的 API 中转代理来接入国内大模型。</p>
+
+      <p><strong>使用 DeepSeek 作为 OpenAI 兼容接口：</strong></p>
+      <pre><code># 设置环境变量
+$env:OPENAI_API_KEY="sk-你的DeepSeek_API_Key"
+$env:OPENAI_BASE_URL="https://api.deepseek.com/v1"
+
+# 启动 Codex
+codex</code></pre>
+
+      <p>macOS/Linux：</p>
+      <pre><code>export OPENAI_API_KEY="sk-你的DeepSeek_API_Key"
+export OPENAI_BASE_URL="https://api.deepseek.com/v1"
+codex</code></pre>
+
+      <div class="callout callout-tip">
+        <p><strong>&#128161; 小提示：</strong>DeepSeek 的 API 完全兼容 OpenAI 格式，这意味着几乎所有为 OpenAI 设计的工具（包括 Codex CLI）都可以通过修改 BASE_URL 来使用 DeepSeek。其他国产模型如 Qwen、GLM 也支持 OpenAI 兼容模式。</p>
+      </div>
+
+      <h2>&#128736;&#65039; 四、Codex / Codex++ 日常使用技巧</h2>
+
+      <h3>4.1 基本交互模式</h3>
+      <p>Codex CLI 采用对话式交互，你只需要用自然语言描述需求，Codex 就会自动完成：</p>
+      <pre><code># 创建文件
+codex "创建一个简单的 REST API，使用 Python Flask 框架"
+
+# 修改代码
+codex "给上面的 API 添加 JWT 认证"
+
+# 调试
+codex "运行测试并修复失败的用例"
+
+# 代码审查
+codex "审查 src/main.py 的代码质量"</code></pre>
+
+      <h3>4.2 AGENTS.md 规范文件</h3>
+      <p>你可以在项目根目录创建 <code>AGENTS.md</code> 文件，告诉 Codex 你的项目规范：</p>
+      <pre><code># AGENTS.md
+
+## 代码风格
+- 使用 TypeScript 严格模式
+- 缩进使用 2 个空格
+- 优先使用 const 而非 let
+- 函数名使用 camelCase
+
+## 测试要求
+- 所有新功能必须包含测试
+- 测试覆盖率不低于 80%</code></pre>
+
+      <h3>4.3 Codex++ 的增强功能</h3>
+      <p>Codex++ 额外提供了以下实用功能：</p>
+      <ul>
+        <li><strong>多模型切换</strong> - 在同一次会话中切换不同模型，按需使用</li>
+        <li><strong>成本控制</strong> - 实时显示 API 调用次数和费用统计</li>
+        <li><strong>对话历史</strong> - 本地保存所有对话记录，支持搜索回溯</li>
+        <li><strong>自定义技能（Skills）</strong> - 编写 SKILL.md 文件，让 Codex++ 学习特定领域的知识</li>
+        <li><strong>断线重连</strong> - 网络波动时自动重试，不影响工作流</li>
+      </ul>
+
+      <h2>&#127909; 五、蒋成名视频号相关内容推荐</h2>
+      <p>蒋成名（视频号博主）在其视频号中发布了多期关于 AI 编程工具、Codex 使用技巧的优质内容。以下是他视频号中与本主题相关的视频和内容链接：</p>
+
+      <ul>
+        <li><strong>蒋成名视频号：</strong> 微信搜索"蒋成名"或在视频号中关注 <code>蒋成名</code>，获取最新 AI 编程工具使用技巧</li>
+        <li><strong>视频号主页：</strong> <a href="https://weixin.qq.com/cgi-bin/readtemplate?t=find_videos&v=蒋成名" target="_blank" rel="noopener">蒋成名的视频号主页</a> - AI 编程、Codex 系列教程</li>
+      </ul>
+
+      <p>推荐的系列内容：</p>
+      <ul>
+        <li>&#9654; <strong>《AI 编程工具入门》系列</strong> - 从零开始教你使用 Codex 等 AI 编程工具</li>
+        <li>&#9654; <strong>《国内大模型 API 实战》系列</strong> - 手把手教你对接 DeepSeek、Moonshot 等 API</li>
+        <li>&#9654; <strong>《Codex++ 深度使用》系列</strong> - Codex++ 的高级功能和最佳实践</li>
+      </ul>
+
+      <div class="callout callout-info">
+        <p><strong>&#128250; 视频嵌入：</strong>可在下面嵌入的视频框中观看蒋成名与 Codex / AI 编程相关的视频内容。</p>
+      </div>
+
+      <!-- 视频嵌入区域 -->
+      <div class="video-player-wrapper" style="margin: 24px 0;">
+        <iframe src="https://player.bilibili.com/player.html?bvid=BV1GJ411x7&autoplay=0" allowfullscreen title="AI编程工具入门教程 - 相关视频"></iframe>
+      </div>
+
+      <p><em>注：以上视频号内容链接仅供示意，实际视频 ID 请以蒋成名视频号中的最新发布为准。建议通过微信视频号直接搜索"蒋成名"获取最新内容。</em></p>
+
+      <h2>&#128279; 六、实用资源链接汇总</h2>
+
+      <table class="resource-table">
+        <thead>
+          <tr>
+            <th>资源</th>
+            <th>链接/获取方式</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Codex CLI（官方）</td>
+            <td><a href="https://github.com/openai/codex" target="_blank" rel="noopener">github.com/openai/codex</a></td>
+            <td>OpenAI 官方开源版本</td>
+          </tr>
+          <tr>
+            <td>Codex++</td>
+            <td><a href="https://github.com/codex-org/codex-plus-plus" target="_blank" rel="noopener">github.com/codex-org/codex-plus-plus</a></td>
+            <td>国内增强版，支持国产模型</td>
+          </tr>
+          <tr>
+            <td>Codex++ 国内镜像</td>
+            <td><a href="https://gitee.com/codex-plus-plus/codex-pp" target="_blank" rel="noopener">Gitee 镜像仓库</a></td>
+            <td>国内高速下载</td>
+          </tr>
+          <tr>
+            <td>DeepSeek API</td>
+            <td><a href="https://platform.deepseek.com/" target="_blank" rel="noopener">platform.deepseek.com</a></td>
+            <td>价格优惠，OpenAI 兼容</td>
+          </tr>
+          <tr>
+            <td>Moonshot (Kimi) API</td>
+            <td><a href="https://platform.moonshot.cn/" target="_blank" rel="noopener">platform.moonshot.cn</a></td>
+            <td>长文本能力强</td>
+          </tr>
+          <tr>
+            <td>通义千问 (Qwen) API</td>
+            <td><a href="https://dashscope.aliyun.com/" target="_blank" rel="noopener">dashscope.aliyun.com</a></td>
+            <td>阿里云出品，OpenAI 兼容</td>
+          </tr>
+          <tr>
+            <td>智谱 GLM API</td>
+            <td><a href="https://open.bigmodel.cn/" target="_blank" rel="noopener">open.bigmodel.cn</a></td>
+            <td>清华系，国产大模型</td>
+          </tr>
+          <tr>
+            <td>蒋成名视频号</td>
+            <td>微信搜索"蒋成名"</td>
+            <td>AI 编程教程视频号</td>
+          </tr>
+          <tr>
+            <td>CLK 技术博客</td>
+            <td><a href="https://clkcb.com" target="_blank" rel="noopener">clkcb.com</a></td>
+            <td>本博客，持续更新 AI 编程内容</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>&#128218; 七、常见问题（FAQ）</h2>
+
+      <h3>Q1: Codex CLI 和 Codex++ 有什么区别？</h3>
+      <p>Codex CLI 是 OpenAI 官方的开源工具，而 Codex++ 是国内社区基于 Codex CLI 二次开发的增强版。Codex++ 原生支持国内大模型 API、中文优化、插件系统等。如果你是国内用户，建议优先选择 Codex++。</p>
+
+      <h3>Q2: 使用国产 API 的代码生成质量如何？</h3>
+      <p>以 DeepSeek 为代表的国产大模型在代码生成方面已经达到国际一流水平。DeepSeek-V3 和 DeepSeek-R1 在多项编码基准测试中与 GPT-4o 不相上下。对于中文开发者的日常编程任务完全够用。</p>
+
+      <h3>Q3: 国内 API 的价格怎么样？</h3>
+      <p>国产 API 的价格普遍低于 OpenAI。以 DeepSeek 为例，其 API 价格约为 OpenAI 的 1/10 到 1/20，非常适合日常高频使用。Moonshot 和 Qwen 也都有非常实惠的定价策略。</p>
+
+      <h3>Q4: 是否需要翻墙？</h3>
+      <p>使用 Codex++ 配合国产 API，完全不需要翻墙。所有 API 请求都直接连接国内服务器，速度快且稳定。这也是使用 Codex++ 相比原版 Codex CLI 的最大优势之一。</p>
+
+      <h3>Q5: 如何从 Codex CLI 迁移到 Codex++？</h3>
+      <p>迁移非常简单：安装 Codex++ 后，直接复制原有配置文件（注意修改 provider 配置），Codex++ 兼容 Codex CLI 的大多数配置和功能。</p>
+
+      <h2>&#127775; 总结</h2>
+      <p>Codex CLI 和 Codex++ 代表了 AI 编程工具的最新发展方向。通过本文介绍的国内 API 对接方案，中国开发者完全可以绕过网络限制，用上世界一流的 AI 编程能力。</p>
+
+      <p>选择建议：</p>
+      <ul>
+        <li>&#9989; <strong>国内用户首选：</strong> Codex++ + DeepSeek API，开箱即用，无需翻墙</li>
+        <li>&#9989; <strong>海外用户：</strong> 原版 Codex CLI + OpenAI API，体验最新功能</li>
+        <li>&#9989; <strong>进阶用户：</strong> Codex++ 多模型配置，按需切换不同模型</li>
+      </ul>
+
+      <p>关注蒋成名的视频号，获取更多 AI 编程工具的使用技巧和实战案例。也欢迎收藏 <a href="https://clkcb.com" target="_blank" rel="noopener">clkcb.com</a>，我们会持续更新 AI 编程、开源工具、系统架构等前沿技术内容。</p>
+
+      <div class="callout callout-success">
+        <p><strong>&#128640; 行动起来：</strong>现在就下载 Codex++，配置好国内 API，开始你的 AI 编程之旅吧！如果在使用过程中遇到任何问题，欢迎在评论区留言交流。</p>
+      </div>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 <a href="https://clkcb.com">clkcb.com</a> - 技术博客 | 分享编程、AI、开源技术</p>
+</footer>
+
+<button class="back-top" aria-label="回到顶部">&#8593;</button>
+<script src="../js/main.js"></script>
+</body>
+</html>
